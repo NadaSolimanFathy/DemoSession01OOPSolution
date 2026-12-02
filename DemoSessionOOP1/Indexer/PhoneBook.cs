@@ -70,6 +70,21 @@
 
 
         //note["nada"] --> number
+        public int this[int position, int number, string name]
+        {
+
+            set
+            {
+                if (names!= null && numbers!= null)
+                {
+                    if (position < Size)
+                    {
+                        names[position]=name;
+                        numbers[position]=number;
+                    }
+                }
+            }
+        }
         public int this[string name]
         {
             get

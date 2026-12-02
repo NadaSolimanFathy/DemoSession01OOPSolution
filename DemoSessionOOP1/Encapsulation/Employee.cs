@@ -6,141 +6,217 @@ namespace DemoSessionOOP1.Encapsulation
     {
         public int id;
 
-        public Employee(int id, string name, decimal salary, int empId, string natId, DateTime date, string dept)
+        public Employee(int id, int empId, string empName, decimal salary, string natId, DateTime date, string dept)
         {
             this.id=id;
-            SetName(name);
+            Name =empName;
             this.salary=salary;
+            EmpId=empId;    // The Only Valid Place To Set Read Only Property
+            HireDate= date; // With Private Setter
+            Department=dept;
+            //Deduction = 
 
-            nationalId=natId;
-            NationalId = natId;
-            EmpId=empId;   //Read Only //Valid 
-            HireDate= date;//Private Set
-            Department = dept; //init only
+
+            NationalId=natId;
+
         }
 
-        public override string ToString()
+        public override string ToString() => $"{id} , {Name} , {salary}";
+
+        //To Apply Encapsulation 
+        //1)Getter , Setter
+        //2)Property
+
+        #region Apply Encapsulation Using Setter , Gtter   -Old Way-
+
+        //Private Field & Create Access Point
+        //private string Name; //Getter , Setter 
+
+
+        //public string GetName()
+        //{
+        //    return Name;
+        //}
+
+        ////readliine()
+        //public void SetName(string value)
+        //{
+
+        //    //Apply Business Rule
+        //    if (string.IsNullOrWhiteSpace(value) || value.Length < 5)
+        //    {
+        //        bool notParsed;
+        //        string name;
+        //        do
+        //        {
+        //            Console.WriteLine("Enter Valid Name");
+        //            name = Console.ReadLine();
+        //            notParsed = string.IsNullOrWhiteSpace(name) || name.Length < 5;
+
+        //        } while (notParsed);
+        //        Name=name;
+        //    }
+        //    else
+        //        Name=value;
+        //}
+
+
+        private string name;
+
+        public string Name
         {
-            return $"{id} - {name} - {salary}";
-        }
+            get { return name; }
+            set
+            {
 
-        //Apply Encapsulation
-        //1) Getter , Setter 
-        //2) Property
+                //Apply Business Rule
+                if (string.IsNullOrWhiteSpace(value) || value.Length < 5)
+                {
+                    bool notParsed;
+                    string name;
+                    do
+                    {
+                        Console.WriteLine("Enter Valid Name");
+                        name = Console.ReadLine();
+                        notParsed = string.IsNullOrWhiteSpace(name) || name.Length < 5;
 
+                    } while (notParsed);
+                    this.name=name;//LOOP Muti sets
+                }
+                else
+                    Name=value;
 
-        #region Apply Encapsulation Using Getter , Setter
-        private string name; // Using Getter , Setter  
-
-        public string GetName()
-        {
-            return name;
-        }
-
-        public void SetName(string value)
-        {
-            name = value.Length > 10 ? value.Substring(0, 10) : value;
+            }
         }
 
         #endregion
 
-        #region Apply Encapsulation Using Property
+
+        #region Apply Encapsulation Using Property -Modern Way-
 
 
-        private decimal salary; //Using Property
+        //private decimal salary; //Propery
 
-        public decimal Salary // Read Write Property// Access Point
+        //public decimal Salary
+        //{
+        //    get
+        //    {
+        //        return salary;
+        //    }
+        //    set
+        //    {
+        //        salary = value < 10_000 ? 10_000 : value;
+        //    }
+        //}
+
+        #region Read - Write Property  -- Full Property
+        private decimal salary;//Backing Filed
+
+        public decimal Salary //Access Point Property
         {
             get => salary;
             set => salary = value < 10_000 ? 10_000 : value;
-
         }
-
-
         #endregion
 
 
-        #region Auto Property
+        #region Automatic Propery
 
         //private int age;
 
         //public int Age
         //{
         //    get { return age; }
-        //    set { age=value; }
+        //    set { age =value; }
         //}
-        public int Age { set; get; }
+
+        //public int Age { get; set; }
+
+
+        public int Age { get; set; }
+
+
 
         #endregion
 
 
-        //Read Only Property
+        #region Read Only Property  , Set Is Only Valid In The Constructor
+        public int EmpId { get; }
 
-        public int EmpId { get; }//Read Only -- No Set Accessor
 
 
-        //Write Only Property
+        #endregion
+
+
+        #region Write Only Property
+
         private string nationalId;
+
         public string NationalId
         {
-            set
-            {
-                nationalId=value; // Write Only
-            }
+            set { nationalId=value; }
         }
 
 
+        #endregion
 
-        //Property With Private Setter
+        #region Property With Private Setter
 
         public DateTime HireDate { get; private set; }
 
-
-        public void ChangeHireDate(DateTime val)
+        public void ChangeDateTime(DateTime val)
         {
             HireDate = val;
         }
 
+        #endregion
 
-        //Computed Property
-        public decimal Deduction
-        {
-            get
-            {
-                return Salary*0.1m;
-            }
-        }
+        #region Computed Property
 
 
-
-        //Expression Bodied
-
-        //public string EmployeeInfo
+        public decimal Deduction => Salary * 0.1m;
         //{
         //    get
         //    {
-        //        return $"{id} - {EmpId} - {salary:c} - {Age}";
+        //        return Salary * 0.1m;
+
         //    }
         //}
-        public string EmployeeInfo => $"{id} - {EmpId} - {salary:c} - {Age}";
+
+        #endregion
+        #region Expression Bodied
 
 
-        //Init Only Property
+        public string EmployeeInfo => $"{id} , {Name} , {salary}";//Computed
+
+        #endregion
+
+
+        #region Init Only Property 
+
         public string Department { get; init; }
+        #endregion
+        #endregion
+
+
+
         public void Test()
         {
-            salary =10000;
-            Salary=200000;
-            System.Console.WriteLine(Salary);
+            salary=20000;
+            Salary=20000;
 
-            //EmpId=10; --read only
+            //EmpId=1;
+            HireDate= new DateTime();
+
             System.Console.WriteLine(EmpId);
-            NationalId = "100000";
-            //System.Console.WriteLine(/*NationalId*/);
-            HireDate= new DateTime(); // private set
-            Console.WriteLine(Deduction);
-            //Department=
-        }
 
+            NationalId="";
+            //System.Console.WriteLine(NationalId);
+            Console.WriteLine(Deduction);
+
+            Console.WriteLine(Department);
+            //Department=
+
+        }
     }
 }
