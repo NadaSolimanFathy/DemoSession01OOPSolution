@@ -1,6 +1,5 @@
 ﻿//using DemoSessionOOP1.Classes;
-using DemoSessionOOP1.Encapsulation;
-using System;
+using DemoSessionOOP1.OOP_Pilars.Polymorphism.Overriding;
 
 namespace DemoSessionOOP1
 {
@@ -245,10 +244,129 @@ namespace DemoSessionOOP1
             #endregion
 
 
-            Employee employee = new Employee(10, 100, "", 50000, "123456789", DateTime.Now, "IT");
+            //Employee employee = new Employee(10, 100, "", 50000, "123456789", DateTime.Now, "IT");
 
-            Console.WriteLine(employee);
+            //Console.WriteLine(employee);
             #endregion
+
+
+            #region Overloading
+
+            #region Method
+
+            //System.Console.WriteLine("Hello World"); 
+
+            //Calculator calculator = new Calculator();
+            //calculator.Add(10, 10);
+            //calculator.Add(10.5, 10.5);
+
+
+            //Logger logger = new Logger();
+            //logger.Log("User Logged In");//Info 
+            ////
+            //logger.Log("File Not Found", "Error");//Error   
+            #endregion
+
+
+            #region Operator
+
+
+            //int res = 10+10;
+            //string str = "Hello" + "World";
+
+            //Money price = new Money(100, "LE");
+            //Money tax = new Money(10, "LE");
+
+
+            //Money total = price + tax;
+
+            //decimal totalAmount = price.Amount + tax.Amount;
+            //string totalCurrency = price.Currency == tax.Currency ? price.Currency : throw new InvalidOperationException("Currencies do not match ");
+
+            //Money total = new Money(totalAmount, totalCurrency);
+
+
+
+
+
+            #endregion
+
+
+
+            #endregion
+
+            #region Method Hiding
+
+
+            //FullTimeEmployee employee = new FullTimeEmployee(10, "Ahmed", 10000, 100);
+            //employee.PrintInfo();
+
+
+            //PartTimeEmployee partTime = new PartTimeEmployee(20, "rana", 10000, 10);
+            //partTime.PrintInfo();
+
+            //Employee employee = new FullTimeEmployee(10, "Ahmed", 10000, 100);
+            //FullTimeEmployee emp = (FullTimeEmployee)new Employee(10, "");
+
+            //employee.PrintInfo();
+            //((FullTimeEmployee)employee).PrintInfo();
+
+
+
+            //Employee partTime = new PartTimeEmployee(20, "rana", 10000, 10);
+            //partTime.PrintInfo();
+
+
+            //ProccessEmployee(employee);
+            //ProccessEmployee(partTime);
+
+
+
+            #endregion
+
+            #region Method Overriding
+
+            //FullTimeEmployee fullTime = new FullTimeEmployee(10, "Ahmed", 10000, 100);
+            //PartTimeEmployee partTime = new PartTimeEmployee(20, "rana", 10000, 10);
+            //Employee fullTime = new FullTimeEmployee(10, "Ahmed", 10000, 100);
+            //Employee partTime = new PartTimeEmployee(20, "rana", 10000, 10);
+
+
+            //System.Console.WriteLine(fullTime.CalcSalary());
+            //System.Console.WriteLine(partTime.CalcSalary());
+
+            #endregion
+
+
+
+
+            //Employee fullTimeEmployee = new FullTimeEmployee(1, "Mai", 200000, 200);
+
+            //fullTimeEmployee.PrintInfo();  // Static Binding --Compiler   --parent print info
+            //fullTimeEmployee.CalcSalary(); // Dynamic Binding  --based on object
+
+
+            //Reference From Parent ---> Object From Child
+
+            //Employee remoteEmployee = new RemoteEmployee(1, "Mai", 200000, 200);
+
+            //remoteEmployee.PrintInfo();  // Static Binding --Compiler   --parent print info
+            //remoteEmployee.CalcSalary(); // Dynamic Binding  --based on object
+
+
+
+            //Employee[] employees = {remoteEmployee , }
+
+
+            //GrandChild grandChild = new GrandChild();
+            //grandChild.Display();
+        }
+
+        public static void ProccessEmployee(Employee employee)
+        {
+            employee.PrintInfo();
+
+
         }
 
 

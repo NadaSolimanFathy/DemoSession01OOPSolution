@@ -1,4 +1,4 @@
-﻿namespace DemoSessionOOP1.Struct
+﻿namespace DemoSessionOOP1.Types.Struct
 {
     internal struct Coin
     {

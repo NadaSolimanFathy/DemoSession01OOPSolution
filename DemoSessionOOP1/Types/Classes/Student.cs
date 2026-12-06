@@ -1,7 +1,7 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
 
-namespace DemoSessionOOP1.Classes
+namespace DemoSessionOOP1.Types.Classes
 {
     internal class Student
     {
