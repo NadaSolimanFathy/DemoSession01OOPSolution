@@ -1,10 +1,37 @@
 ﻿//using DemoSessionOOP1.Classes;
+using DemoSessionOOP1.DiscountSystem;
+using DemoSessionOOP1.OOP_Pilars.Abstraction.Interfaces;
 using DemoSessionOOP1.OOP_Pilars.Polymorphism.Overriding;
+using System;
 
 namespace DemoSessionOOP1
 {
     internal class Program
     {
+
+
+        public static void PrintPhones(IPhone phone)
+        {
+            Console.WriteLine(phone.GetType().Name);
+
+            phone.Call("011111"); // call basic , smart 
+            phone.SendSMS("msggggggg"); // call basic , smart 
+        }
+        public static decimal CheckOut(DiscountCard card, decimal price)
+        {
+            if (card is null)
+            {
+                Console.WriteLine("Card Cannot Be NULL");
+                return 0;
+            }
+            if (price <= 0)
+            {
+                Console.WriteLine("Price Cnnot Be Negative Or Zero");
+                return 0;
+            }
+
+            return card.ApplyDiscount(price);
+        }
         static void Main(string[] args)
         {
 
@@ -338,28 +365,99 @@ namespace DemoSessionOOP1
             #endregion
 
 
+            #region Discount System
+            //decimal originalPrice = 200m;
+            //DiscountCard[] cards =
+            //{
+            //    new GoldCard("Mohammed"),
+            //    new StudentCard("mai" , 70)
+            //};
+
+            //Console.WriteLine($"Original Price : {originalPrice}");
+            //Console.WriteLine("--------------------------------");
+
+            //foreach (var card in cards)
+            //{
+            //    Console.WriteLine($"{card.OwnerName} - {card.Describe()}");
+            //    Console.WriteLine($"Checkout ---> {CheckOut(card, originalPrice)}");
+            //}
 
 
-            //Employee fullTimeEmployee = new FullTimeEmployee(1, "Mai", 200000, 200);
-
-            //fullTimeEmployee.PrintInfo();  // Static Binding --Compiler   --parent print info
-            //fullTimeEmployee.CalcSalary(); // Dynamic Binding  --based on object
-
-
-            //Reference From Parent ---> Object From Child
-
-            //Employee remoteEmployee = new RemoteEmployee(1, "Mai", 200000, 200);
-
-            //remoteEmployee.PrintInfo();  // Static Binding --Compiler   --parent print info
-            //remoteEmployee.CalcSalary(); // Dynamic Binding  --based on object
+            //DiscountCard card1 = new DiscountCard("", 0);
+            #endregion
 
 
 
-            //Employee[] employees = {remoteEmployee , }
+            #region Abstraction
+
+            #region Abstract Class
+            //Shape shape = new Shape();
+
+            //Rectangle rectangle = new Rectangle("red", 200, 350);
+            //Circle circle = new Circle("yellow", 45);
+
+            //Shape rectRef = rectangle;
+            //Shape circleRef = circle;
+
+            //Shape[] shapes = { rectangle, circle, new Circle("green", 30) };
 
 
-            //GrandChild grandChild = new GrandChild();
-            //grandChild.Display();
+            //double totalArea = 0;
+            //foreach (Shape shape in shapes)
+            //{
+
+            //    Console.WriteLine(shape.GetType().Name);
+            //    totalArea+= shape.Area();
+            //}
+
+            //Console.WriteLine($"Total Area = {totalArea}");
+
+
+
+
+            //rectangle.Dispaly();//parent 
+            //rectangle.Describe();
+            //Console.WriteLine("---------------------------");
+            //circle.Dispaly(); //child
+            //circle.Describe();
+            //Console.WriteLine("============================================");
+
+
+            //rectRef.Dispaly();//parent 
+            //rectRef.Describe();
+            //Console.WriteLine("---------------------------");
+            //circleRef.Dispaly(); //child
+            //circleRef.Describe();
+            #endregion
+
+            #region Interfaces
+
+            //IPhone basicPhone = new BasicPhone("Nokia");
+            //Console.WriteLine(basicPhone.Model);
+            //basicPhone.Call("0111111");
+            //basicPhone.SendSMS("msggggg");
+            ////basicPhone.Process();
+            //basicPhone.LogProcess();//Interface Default Implemented MEthod
+
+
+            //SamrtPhone smartPhone = new SamrtPhone("Samsung");
+            //smartPhone.Call("00000000");
+            //ICamera phone = smartPhone;
+            //phone.Process();
+
+            //ICamera camera = smartPhone;
+            //smartPhone.RecordVideo();
+            //smartPhone.TakePhoto();
+
+            //ProcessPhones(camera);
+
+
+            //PrintPhones(new LookLikePhone());
+
+            IPhone basicPhone = new BasicPhone("Nokia");
+            basicPhone.LogProcess();
+            #endregion
+            #endregion
         }
 
         public static void ProccessEmployee(Employee employee)

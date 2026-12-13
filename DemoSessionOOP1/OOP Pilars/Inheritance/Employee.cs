@@ -2,6 +2,7 @@
 
 namespace DemoSessionOOP1.Inheritance
 {
+    //IPerson
     internal class Employee : Person
     {
         public Employee(int id, string name, int age, decimal salary) : base(id, age, name)
